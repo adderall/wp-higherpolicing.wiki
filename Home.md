@@ -7,11 +7,12 @@ apt-get update
 apt-get install oracle-java8-installer
 ```
 
-## ElasticSearch
+## Beats
 ```
-curl -L -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-2.2.0.deb
-dpkg -i elasticsearch-2.2.0.deb
-/etc/init.d/elasticsearch start
+curl https://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
+echo "deb https://packages.elastic.co/beats/apt stable main" |  sudo tee -a /etc/apt/sources.list.d/beats.list
+sudo apt-get update && sudo apt-get install filebeat
+sudo update-rc.d filebeat defaults 95 10
 ```
 
 ## LogStash
